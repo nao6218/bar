@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深夜調酒師</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="top-controls">
+
+    <button id="collectionBtn"
+            onclick="openCollection()">
+        調酒圖鑑
+    </button>
+
+</div>
+
+    <!-- BGM 控制 -->
+    <button id="bgmBtn" onclick="toggleBGM()">
+    ♫ 靜音
+    </button>
+
+    <audio id="bgm" loop autoplay>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>深夜調酒師</h1>
+
+    <!-- 酒吧主畫面 -->
+    <div id="customer">
+
+        <!-- 客人對話框：圖片作為底圖，文字疊在上方 -->
+        <div id="customer-dialogue">
+            <img src="images/IMG_5265.png"
+                 id="dialogue-bg"
+                 alt="對話框">
+
+            <span id="orderText">
+                等待客人入座...
+            </span>
+        </div>
+
+        <!-- 調酒按鈕 -->
+        <button id="mixBtn" onclick="openMix()">
+            <img src="images/IMG_5266.png" alt="調酒">
+        </button>
+
+        <!-- 客人圖片 -->
+        <img src="images/aaaa_lineboil_10fps.gif"
+             id="customer-img"
+             alt="客人">
+
+        <!-- 完成的調酒 -->
+        <div id="finishedDrink">
+            <div id="drinkContainer">
+                <img id="drink-img" alt="完成的調酒">
+                <div id="garnishLayer"></div>
+            </div>
+
+            <p id="drinkName"></p>
+
+            <button id="nextCustomerBtn" onclick="nextCustomer()">
+                完成出餐 →
+            </button>
+        </div>
+
+        <!-- 主畫面右側裝飾區 -->
+        <div id="decorationPanel">
+            <h2>選擇裝飾品</h2>
+
+            <div class="decoration-grid">
+                <button onclick="addGarnish('lemon')">
+                    <img src="images/lemon.png" alt="檸檬片">
+                    <span>檸檬片</span>
+                </button>
+
+                <button onclick="addGarnish('mint')">
+                    <img src="images/mint.png" alt="薄荷">
+                    <span>薄荷</span>
+                </button>
+
+                <button onclick="addGarnish('rosemary')">
+                    <img src="images/rosemary.png" alt="迷迭香">
+                    <span>迷迭香</span>
+                </button>
+
+                <button onclick="addGarnish('butterfly-pea')">
+                    <img src="images/butterfly-pea.png" alt="蝶豆花">
+                    <span>蝶豆花</span>
+                </button>
+            </div>
+
+            <button id="clearGarnishBtn" onclick="clearGarnishes()">
+                清除裝飾
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- 調酒工作台 -->
+    <div id="mixModal" class="modal">
+
+        <div class="modal-content">
+
+            <!-- 上方標題 -->
+            <div class="modal-header">
+
+             
+
+                <button onclick="closeMix()">×</button>
+
+            </div>
+
+            <!-- 客人點餐內容 -->
+            <div id="mixOrder"></div>
+
+
+            <!-- 工作台三欄配置 -->
+            <div class="mix-layout">
+
+                <!-- 左側：酒類及飲料 -->
+                <div class="left-panel">
+
+                    <h2>酒類</h2>
+
+                    <div class="ingredients">
+
+                        <button class="item">
+                            <img src="images/gin.png"
+                                 alt="琴酒">
+                            <span>琴酒</span>
+                        </button>
+
+                        <button class="item">
+                            <img src="images/whiskey.png"
+                                 alt="威士忌">
+                            <span>威士忌</span>
+                        </button>
+
+                        <button class="item">
+                            <img src="images/vodka.png"
+                                 alt="伏特加">
+                            <span>伏特加</span>
+                        </button>
+
+                    </div>
+
+                    <h2>飲料</h2>
+
+                    <div class="ingredients">
+
+                        <button class="item">
+                            <img src="images/sprite.png"
+                                 alt="雪碧">
+                            <span>雪碧</span>
+                        </button>
+
+                        <button class="item">
+                            <img src="images/mountain-dew.png"
+                                 alt="多多">
+                            <span>多多</span>
+                        </button>
+
+                        <button class="item">
+                            <img src="images/lemonade.png"
+                                 alt="檸檬水">
+                            <span>檸檬水</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 中央：調酒區 -->
+                <div class="center-panel">
+
+                    <h2>調酒區</h2>
+
+                    <div id="glass">
+
+                        <img src="images/shaker.png"
+                             id="shaker-img"
+                             alt="調酒杯">
+
+                    </div>
+
+                    <p id="recipe">
+                        目前配方：尚未選擇
+                    </p>
+
+                </div>
+
+
+                <!-- 右側：配方提示區 -->
+                <div class="right-panel">
+
+                    <div id="hintBox"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 底部操作按鈕 -->
+            <div id="controls">
+
+                <button onclick="resetMix()">
+                    重新調製
+                </button>
+
+                <button onclick="finishMix()">
+                    完成調酒
+                </button>
+
+                <!-- 點擊才展開配方提示 -->
+                <button id="hintBtn"
+                        onclick="toggleHint()">
+                    💡 配方提示
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 調酒圖鑑 -->
+    <div id="collectionModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>調酒圖鑑</h2>
+                <button id="closeCollectionBtn" onclick="closeCollection()" aria-label="關閉調酒圖鑑">×</button>
+            </div>
+
+            <p id="collectionCount">
+                已解鎖：0 / 15
+            </p>
+
+            <div id="collectionList"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 載入 JavaScript -->
+    <script src="recipes.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

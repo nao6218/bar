@@ -1,0 +1,958 @@
+/* ===== 基本設定 ===== */
+
+@font-face {
+    font-family: "Mushin";
+    src: url("fonts/Fancy-FreeFont1_V1_1.ttf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "M+A1";
+    src: url("fonts/ChillDINGothic_Bold.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 全站統一字體 */
+* {
+    font-family: "Mushin", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #191724 url("images/bar.PNG") center / cover no-repeat;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    padding: 12px;
+    font-size: 50px;
+    color: #632222;
+    flex-shrink: 0;
+    position: relative;
+    top: 10px;
+    
+}
+
+/* ===== 主畫面右上角功能按鈕 ===== */
+
+#top-controls {
+    position: absolute;
+    top: 25px;
+    right: 125px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+}
+
+#top-controls button {
+    background: #76513b;
+    color: #fff0d5;
+    border: 1px solid #b18c68;
+    border-radius: 20px;
+    padding: 10px 18px;
+    font-size: 16px;
+    margin: 0;
+}
+
+
+
+/* ===== 客人區域 ===== */
+
+#customer {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#customer-img {
+    width: 75%;
+    max-width: 100%;
+    height: 200%;
+    object-fit: contain;
+    object-position: bottom;
+    position: relative;
+    bottom: 13%;
+}
+
+/* ===== 客人對話框 ===== */
+
+#customer-dialogue {
+    position: absolute;
+    top: 3%;
+    right: 8%;
+    width: min(450px, 45%);
+    aspect-ratio: 768 / 288;
+    z-index: 5;
+}
+
+#dialogue-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#orderText {
+    font-family: "M+A1", sans-serif !important;
+    position: absolute;
+    top: 48%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    color: #513525;
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.5;
+    z-index: 1;
+}
+
+/* ===== 調酒按鈕圖片 ===== */
+
+#mixBtn {
+    position: absolute;
+    left: 30%;
+    bottom: 15%;
+    width: 120px;
+    height: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    z-index: 5;
+    
+}
+
+#mixBtn img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#mixBtn:hover {
+    background: transparent;
+    transform: scale(1.08);
+}
+
+/* ===== 共用按鈕 ===== */
+
+button {
+    background: #76513b;
+    color: white;
+    border: 1px solid #b18c68;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 3px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    background: #a77953;
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+/* ===== 彈出視窗 ===== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    width: 95%;
+    height: 92%;
+    background: #513525;
+    color: #fff0d5;
+    border: 2px solid #b18c68;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.modal-header h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 26px;
+}
+
+
+/* ===== 工作台左右配置 ===== */
+
+.mix-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    
+}
+
+.center-panel {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.left-panel h2,
+.center-panel h2 {
+    font-size: 23px;
+    margin: 8px 0 12px;
+}
+
+/* ===== 酒類及飲料 ===== */
+
+.ingredients {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.item {
+    background: transparent;
+    border: none;
+    padding: 5px;
+    margin: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item img {
+    width: clamp(60px, 8vw, 120px);
+    height: clamp(65px, 14vh, 150px);
+    object-fit: contain;
+    transition: .2s;
+}
+
+.item span {
+    margin-top: 5px;
+    font-size: 15px;
+    color: #fff0d5;
+    text-shadow: 1px 2px 4px #302219;
+}
+
+.item:hover:not(:disabled) {
+    background: transparent;
+    transform: none;
+}
+
+.item:hover img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px #e6c49c);
+}
+
+/* ===== 材料數量 ===== */
+
+.material-wrapper {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.amount-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.amount-control button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.amount-control button:hover:not(:disabled) {
+    transform: scale(1.1);
+}
+
+.amount-number {
+    min-width: 22px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff0d5;
+}
+
+/* ===== 調酒區 ===== */
+
+#glass {
+    width: 100%;
+    height: clamp(180px, 40vh, 400px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#shaker-img {
+    width: 100%;
+    max-width: 350px;
+    height: 100%;
+    object-fit: contain;
+}
+
+#recipe {
+    width: 100%;
+    min-height: 45px;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ===== 操作按鈕及提示 ===== */
+
+#controls {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 140px;
+    flex-shrink: 0;
+}
+
+#controls button {
+    font-size: 15px;
+}
+
+#hintBtn {
+    position: absolute;
+    right: 10px;
+    bottom: 15px;
+    background: #a77953;
+    color: #fff0d5;
+    border-color: #e6c49c;
+}
+
+#hintBtn:hover {
+    background: #bc916b;
+}
+
+#hintBox {
+    display: none;
+    position: absolute;
+
+    right: 27%;
+    bottom: 100px;
+
+    width: 300px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 18px;
+
+    background: #fff0d5;
+    color: #513525;
+    border: 2px solid #b18c68;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.3);
+    z-index: 10;
+}
+
+#hintBox h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+#hintBox p {
+    font-size: 14px;
+}
+
+.hint-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #d6c4a9;
+}
+
+.correct {
+    color: #52733b;
+    font-weight: bold;
+}
+
+.incorrect {
+    color: #b34d3e;
+}
+
+/* ===== 雪克杯動畫 ===== */
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    20%, 60% { transform: translateX(-20px) rotate(-15deg); }
+    40%, 80% { transform: translateX(20px) rotate(15deg); }
+}
+
+.shaking {
+    animation: shake .5s ease-in-out 2;
+}
+
+/* ===== 成品酒杯 ===== */
+
+#finishedDrink {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+#drinkContainer {
+    position: relative;
+    width: 220px;
+    height: 260px;
+    margin: auto;
+}
+
+#drink-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: drinkAppear .6s ease-out;
+}
+
+#drinkName {
+    color: #fff0d5;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 5px;
+    text-shadow: 2px 2px 5px #302219;
+}
+
+#nextCustomerBtn {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-width: 2px;
+    border-radius: 10px;
+}
+
+@keyframes drinkAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 右側裝飾區 ===== */
+
+#decorationPanel {
+    display: none;
+    position: absolute;
+    right: 5%;
+    bottom: 12%;
+    width: 280px;
+    padding: 15px;
+    background: #513525;
+    color: #fff0d5;
+    border: 2px solid #b18c68;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    z-index: 10;
+}
+
+#decorationPanel h2 {
+    font-size: 22px;
+    margin: 5px 0 15px;
+}
+
+.decoration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.decoration-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 8px;
+    margin: 0;
+    border-radius: 12px;
+}
+
+.decoration-grid img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    transition: .2s;
+}
+
+.decoration-grid span {
+    font-size: 15px;
+    color: #fff0d5;
+    margin-top: 5px;
+}
+
+.decoration-grid button:hover img {
+    transform: scale(1.1);
+}
+
+.decoration-grid button.selected-garnish {
+    background: #a77953;
+    border: 2px solid #fff0d5;
+    box-shadow: 0 0 10px rgba(255,240,213,.6);
+}
+
+#clearGarnishBtn {
+    width: 100%;
+    margin: 15px 0 0;
+    padding: 10px;
+    background: #302219;
+    color: #fff0d5;
+}
+
+#clearGarnishBtn:hover {
+    background: #a77953;
+}
+
+/* ===== 酒杯上的裝飾 ===== */
+
+#garnishLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.garnish-on-drink {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    animation: garnishAppear .4s ease-out;
+}
+
+.garnish-lemon {
+    top: 15%;
+    right: 10%;
+}
+
+.garnish-mint {
+    top: 8%;
+    left: 20%;
+}
+
+.garnish-rosemary {
+    top: 0;
+    left: 40%;
+    height: 100px;
+    transform: rotate(-20deg);
+}
+
+.garnish-butterfly-pea {
+    top: 30%;
+    left: 40%;
+    width: 50px;
+    height: 50px;
+}
+
+@keyframes garnishAppear {
+    from { opacity: 0; translate: 0 -25px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* ===== 調酒圖鑑 ===== */
+
+#collectionModal {
+    z-index: 2000;
+}
+
+#collectionCount {
+    font-size: 18px;
+    color: #fff0d5;
+}
+
+#collectionList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 10px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.recipe-card {
+    background: #76513b;
+    border: 1px solid #b18c68;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.recipe-card h3 {
+    color: #e6c49c;
+}
+
+.recipe-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.recipe-card.locked {
+    background: #302219;
+    opacity: .6;
+}
+
+.collection-drink-img {
+    width: 150px;
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.locked-drink {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+}
+
+#mixBtn {
+    display: block;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#mixOrder {
+    display: none;
+}
+
+/* ===== 小螢幕調整 ===== */
+
+@media (max-width: 850px) {
+    .modal-content { padding: 12px; }
+    .mix-layout { gap: 10px; }
+    #mixOrder { width: 90%; font-size: 15px; }
+    .ingredients { gap: 3px; flex-wrap: wrap; }
+    .amount-control { gap: 3px; }
+    .amount-control button { width: 23px; height: 23px; }
+    #controls { flex-wrap: wrap; padding: 10px; }
+    #hintBtn { position: static; }
+    #hintBox { width: min(280px, 100%); bottom: 100%; }
+
+    .modal-header h2 {
+        position: static;
+        transform: none;
+        margin-right: auto;
+        font-size: 18px;
+    }
+
+    #collectionList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #decorationPanel {
+        width: 180px;
+        right: 2%;
+        bottom: 10%;
+        padding: 10px;
+    }
+
+    #decorationPanel h2 { font-size: 17px; }
+    .decoration-grid { gap: 5px; }
+    .decoration-grid img { width: 45px; height: 45px; }
+    .decoration-grid span { font-size: 12px; }
+    #drinkContainer { width: 160px; height: 200px; }
+    #finishedDrink { left: 35%; }
+    .garnish-on-drink { width: 45px; height: 45px; }
+    .garnish-rosemary { height: 70px; }
+    .garnish-butterfly-pea { width: 35px; height: 35px; }
+}
+
+@media (max-width: 480px) {
+    .mix-layout { grid-template-columns: 1fr; }
+    #decorationPanel { width: 145px; right: 1%; bottom: 5%; }
+    #finishedDrink { left: 28%; }
+    #drinkContainer { width: 130px; height: 170px; }
+    #drinkName { font-size: 18px; }
+}
+
+/* ===== 工作台三欄配置 ===== */
+
+.mix-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+    gap: 20px;
+    align-items: center;
+}
+
+/* 左側材料區 */
+
+.left-panel {
+    grid-column: 1;
+}
+
+/* 中央調酒區 */
+
+.center-panel {
+    grid-column: 2;
+}
+
+/* 右側配方提示區 */
+
+.right-panel {
+    grid-column: 3;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 20px;
+}
+
+/* 配方提示框 */
+
+#hintBox {
+    display: none;
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+
+    width: 100%;
+    max-width: 320px;
+    max-height: 60vh;
+
+    overflow-y: auto;
+    padding: 18px;
+
+    background: #fff0d5;
+    color: #513525;
+    border: 2px solid #b18c68;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.3);
+}
+
+/* 右下角配方提示按鈕 */
+
+#hintBtn {
+    display: block;
+    position: absolute;
+    right: 10px;
+    bottom: 15px;
+}
+
+.mix-layout {
+    position: relative;
+}
+
+.center-panel {
+    position: absolute;
+    left: 18%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    z-index: 2;
+}
+
+
+/* 小螢幕配置 */
+
+@media (max-width: 850px) {
+    .mix-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .right-panel {
+        grid-column: 1 / -1;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    #hintBtn {
+        position: static;
+    }
+}
+
+@media (max-width: 480px) {
+    .mix-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .center-panel,
+    .right-panel {
+        grid-column: 1;
+    }
+}
+
+#bgmBtn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 100;
+
+    background: #76513b;
+    color: #fff0d5;
+    border: 1px solid #b18c68;
+    border-radius: 20px;
+
+    padding: 10px 18px;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+#bgmBtn:hover {
+    background: #a77953;
+}
+
+/* ===== 調酒圖鑑右上角關閉按鈕 ===== */
+#collectionModal .modal-header {
+    min-height: 42px;
+    margin-bottom: 8px;
+}
+
+#collectionModal .modal-header h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+#closeCollectionBtn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 28px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #76513b;
+    color: #fff0d5;
+    z-index: 2;
+}
+
+#closeCollectionBtn:hover {
+    background: #a77953;
+    transform: scale(1.08);
+}
+
+/* ==========================
+   酒杯裝飾品個別設定
+   ========================== */
+
+/* 裝飾品共同設定 */
+#garnishLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.garnish-on-drink {
+    position: absolute;
+    object-fit: contain;
+    animation: garnishAppear 0.4s ease-out;
+}
+
+/* 檸檬片：酒杯右側 */
+.garnish-lemon {
+    width: 180px;
+    height: auto;
+    top: 2%;
+    left: 40%;
+    right: auto;
+    transform: rotate(25deg);
+    z-index: 4;
+}
+
+/* 薄荷：酒杯左上方 */
+.garnish-mint {
+    width: 55px;
+    height: 55px;
+    top: 18%;
+    left: 20%;
+    right: auto;
+    transform: rotate(-20deg);
+    z-index: 3;
+}
+
+/* 迷迭香：酒杯中央偏右 */
+.garnish-rosemary {
+    width: 150px;
+    height: auto;
+    top: -15%;
+    left: 32%;
+    right: auto;
+    transform: rotate(18deg);
+    z-index: 2;
+}
+
+/* 蝶豆花：酒杯中央 */
+.garnish-butterfly-pea {
+    width: 90px;
+    height: auto;
+    top: 20%;
+    left: 30%;
+    right: auto;
+    transform: rotate(-10deg);
+    z-index: 5;
+}
